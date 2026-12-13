@@ -39,6 +39,13 @@ ${pay.slip ? html`<form method="post" action="${base}/pay/verify" enctype="multi
 </section>`
 }
 
+/** One link to the paid agreement, its price read from the same config the pay box uses. */
+export function agreementLink(ctx, cls = 'btn') {
+  const baht = priceOf(ctx.config, 'agreement')
+  if (!baht) return ''
+  return html`<a class="${cls}" href="${ctx.base || ''}/agreement">${ctx.t('agr.link', { amount: baht.toLocaleString('en-US') })}</a>`
+}
+
 export function payBody(ctx, pay, kind, amount, opts = {}) {
   const { t } = ctx
   const box = payBox(ctx, pay, kind, amount, 'MD-' + kind.toUpperCase().slice(0, 6), opts)

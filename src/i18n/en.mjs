@@ -299,6 +299,7 @@ export const en = {
   'pay.err.service': 'The slip check is not answering. Try again in a minute.',
   'pay.err.off': 'Payment is not set up on this site.',
   'agr.print': 'Print',
+  'agr.link': 'Work agreement, Thai and English · ฿{amount}',
   'agr.lede': 'Thai and English side by side. The numbers come from the wage page; the blanks are filled by hand. Two copies, one for each side.',
   'biz.title': 'Businesses, in their own words',
   'biz.note': 'Prices, areas and booking as each business states them on its own pages, with the page and the date read.',
