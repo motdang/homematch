@@ -3,6 +3,7 @@
 // aria-live region so it announces on navigation. Colour never sole signal.
 import { html, raw } from '../lib/html.mjs'
 import { tierStyles, workerCard } from './components.mjs'
+import { agreementLink } from './pay.mjs'
 import { operatorCategories, operatorZones } from '../lib/taxonomy.mjs'
 
 const LANGS = ['th', 'en', 'my', 'shan']
@@ -46,6 +47,7 @@ export function directoryBody(ctx, workers, { shops = [], shopCounts = {}, busin
 <div class="cta">
   <a class="btn primary" href="${base}/join">${t('dir.joinCta')}</a>
   ${joinUrl ? html`<a class="btn" href="https://line.me/R/share?text=${encodeURIComponent(t('join.title') + ' ' + joinUrl)}">${t('dir.shareJoin')}</a>` : ''}
+  ${agreementLink(ctx)}
 </div>` : ''
   const shelves = (config.shelfLinks || []).length ? html`
 <p class="muted">${t('nav.shelf')}: ${(config.shelfLinks).map((s, i) => html`${i ? raw(' · ') : ''}<a href="${s.href}">${s[ctx.locale] || s.en}</a>`)}</p>` : ''

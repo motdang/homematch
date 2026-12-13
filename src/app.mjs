@@ -30,7 +30,7 @@ import { readListingForm, valuesFromWorker } from './lib/listing.mjs'
 import { html } from './lib/html.mjs'
 import { readInputs, minimumPay } from './lib/wage.mjs'
 import { wageBody, agreementBody } from './pages/tools.mjs'
-import { payBody, payBox, paidBody } from './pages/pay.mjs'
+import { payBody, payBox, paidBody, agreementLink } from './pages/pay.mjs'
 import { KINDS as PAY_KINDS, priceOf } from './lib/pay.mjs'
 import { slipOn, checkSlip } from './lib/slip.mjs'
 import { send as sendMail } from './digest.mjs'
@@ -127,6 +127,7 @@ export function createApp(getDb) {
   app.get('/how', async (c) => {
     const ctx = c.get('ctx')
     const body = html`<h1>${ctx.t('page.how.title')}</h1><p>${ctx.t('page.how.body')}</p>
+      <p class="cta">${agreementLink(ctx)}</p>
       <p class="muted">${ctx.t('legal.notEmployer')}</p>`
     return render(c, { title: ctx.t('page.how.title'), body, canonical: '/how' })
   })

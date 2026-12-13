@@ -4,6 +4,7 @@
 import { html, raw } from '../lib/html.mjs'
 import { tierStyles, tierBadge, unitKey } from './components.mjs'
 import { formatPhone, lineHref } from '../lib/listing.mjs'
+import { agreementLink } from './pay.mjs'
 
 export function profileBody(ctx, w) {
   const { config, t, locale } = ctx
@@ -66,6 +67,7 @@ function contactBlock(ctx, w) {
     ${w.contact_phone ? html`<a class="btn" href="tel:${w.contact_phone}" rel="nofollow">${t('profile.contact.call', { phone })}</a>` : ''}
   </div>
   <p class="muted">${t('profile.contact.note')}</p>
+  <p>${agreementLink(ctx)}</p>
   ${report ? html`<p class="muted" style="font-size:.85rem"><a href="${report}">${t('profile.report')}</a></p>` : ''}
 </section>`
   }

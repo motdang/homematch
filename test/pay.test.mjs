@@ -132,3 +132,14 @@ test('a referral slip pays 15% of the booking and shows the paid page', async ()
     assert.match(await res.text(), /150/)
   } finally { restore() }
 })
+
+test('the board front and the how page lead to the paid agreement, with its price', async () => {
+  const a = await app()
+  for (const path of ['/', '/how']) {
+    const { status, doc } = await get(a, path)
+    assert.equal(status, 200, path)
+    const link = [...doc.querySelectorAll('a')].find((x) => x.getAttribute('href') === '/home-help/agreement')
+    assert.ok(link, path + ' links the agreement')
+    assert.match(link.textContent, /100/)
+  }
+})
